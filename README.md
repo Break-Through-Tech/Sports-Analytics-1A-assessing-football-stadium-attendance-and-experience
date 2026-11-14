@@ -1,21 +1,21 @@
 # Sport Analytics: Assessing Football Stadium Attendance and Experience
 
-> 💡 **Note for the team:** This is just a template. Update the above title with your AI Studio Challenge Project name. Remove all guidance notes and example text in this template and populate this README with your own content. You can work on this README throughout AI Studio, and get feedback from your AI Studio Coach and Challenge Advisor before finalizing it.  
+**Break Through Tech AI Studio, Fall 2026** | Challenge Advisor: Christina Coleman | AI Studio Coach: Bhavya Gopal
+ 
+Predicting which college football home games will fill the stadium, and which factors drive turnout, using game, venue, team-strength and weather data.
 
 ---
 
 ### 👥 **Team Members**
-
-**Example:**
-
-| Name             | GitHub Handle | Contribution                                                             |
-|------------------|---------------|--------------------------------------------------------------------------|
-| Hung Le    | @Hungoliann | Data exploration, visualization, overall project coordination            |
-| Angel Chen   | @AngelChen914     | Data collection, exploratory data analysis (EDA), dataset documentation  |
-| Bhaumi Nadella     | @Bhaumii  | Data preprocessing, feature engineering, data validation                 |
-| Jameilynn Sibri     | @jamei-iiii    | Model selection, hyperparameter tuning, model training and optimization  |
-| Samil Rodriguez       | @SalmonSalado    | Model evaluation, performance analysis, results interpretation           |
-
+ 
+| Name | GitHub Handle | Contribution |
+|------|---------------|--------------|
+| Hung Le | @Hungoliann | Data exploration, visualization, overall project coordination |
+| Angel Chen | @AngelChen914 | Data collection, exploratory data analysis (EDA), dataset documentation |
+| Bhaumi Nadella | @Bhaumii | Team coordination and updates, pulling the full dataset, defining the 90% high-attendance label, data preprocessing, feature engineering |
+| Jameilynn Sibri | @jamei-iiii | Model selection, hyperparameter tuning, model training and optimization |
+| Samil Rodriguez | @SalmonSalado | Model evaluation, performance analysis, results interpretation |
+ 
 ---
 
 ## 🎯 **Project Highlights**
@@ -105,19 +105,17 @@ Takeaway: Venue, conference and team strength should be the core features; weath
 
 ## 📝 **License**
 
-Specify how your project can be used by others. Choose an appropriate license and link it here (e.g., MIT, Apache 2.0). Make sure your Challenge Advisor approves of the selected license type. 
-
-**Example:**
 This project is licensed under the MIT License.
 
 ---
 
 ## 📄 **References** (Optional but encouraged)
 
-Cite relevant papers, articles, or resources that supported your project.
+- [CollegeFootballData API](https://collegefootballdata.com) for games, venues and team Elo ratings
+- [Open-Meteo Historical Weather API](https://open-meteo.com) for game-day weather
 
 ---
 
-## 🙏 **Acknowledgements** (Optional but encouraged)
+## 🙏 **Acknowledgements** 
 
-Thank your Challenge Advisor, host company representatives, TA, and others who supported your project.
+Thank you to our Challenge Advisor, Christina Coleman, our AI Studio Coach, Bhavya Gopal, and the Break Through Tech AI Program for their guidance and support.
