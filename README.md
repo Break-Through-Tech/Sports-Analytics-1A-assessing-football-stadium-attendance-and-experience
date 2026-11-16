@@ -42,15 +42,9 @@ Predicting which college football home games will fill the stadium, and which fa
 ---
 
 ## 🏗️ **Project Overview**
-
-**Describe:**
-
-- How this project is connected to the Break Through Tech AI Program
-- This project connects to the Break Through Tech AI program because it provides an opportunity to showcase the knowledge and skills that were developed during the Summer Machine Learning Foundations course. 
-- Your AI Studio host company and the project objective and scope
-- The real-world significance of the problem and the potential impact of your work
-
----
+This project connects to the Break Through Tech AI program because it provides an opportunity to apply and showcase the machine learning and analytical skills that were developed during the Summer Machine Learning Foundations course. 
+Guided by our challenge advisor, Christina Coleman, as part of an independent sports fan engagement initiative, our objective is to build a binary classification ML model that can predict whether a football game is likely to have a high or low attendance. 
+The real-world significance of the project is that predicting stadium attendance of football games can help collegiate athletic departments optimize game-day logisitics like staffing and concessions to improve the overall fan experience.
 
 ## 📊 **Key Findings From EDA**
 
