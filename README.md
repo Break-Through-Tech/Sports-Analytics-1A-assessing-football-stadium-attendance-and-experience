@@ -10,34 +10,56 @@ Predicting which college football home games will fill the stadium, and which fa
  
 | Name | GitHub Handle | Contribution |
 |------|---------------|--------------|
-| Hung Le | @Hungoliann | Data exploration, visualization, overall project coordination |
-| Angel Chen | @AngelChen914 | Data collection, exploratory data analysis (EDA), dataset documentation |
-| Bhaumi Nadella | @Bhaumii | Team coordination and updates, pulling the full dataset, defining the 90% high-attendance label, data preprocessing, feature engineering |
-| Jameilynn Sibri | @jamei-iiii | Model selection, hyperparameter tuning, model training and optimization |
-| Samil Rodriguez | @SalmonSalado | Model evaluation, performance analysis, results interpretation |
+| Hung Le | @Hungoliann | Sample data pull, data cleaning, baseline sensitivity testing |
+| Angel Chen | @AngelChen914 | 	Exploratory data analysis (EDA), logistic regression baseline model |
+| Bhaumi Nadella | @Bhaumii | Team coordination, full dataset pull and merge, Random Forest and XGBoost models with hyperparameter tuning, previous-season attendance features |
+| Jameilynn Sibri | @jamei-iiii | Train/test split, project overview documentation |
+| Samil Rodriguez | @SalmonSalado | Feature engineering, model evaluation |
  
 ---
 
 ## 🎯 **Project Highlights**
 
-**Example:**
-
-- Developed a machine learning model using `[model type/technique]` to address `[challenge project task]`.
-- Achieved `[key metric or result]`, demonstrating `[value or impact]` for `[host company]`.
-- Generated actionable insights to inform business decisions at `[host company or stakeholders]`.
-- Implemented `[specific methodology]` to address industry constraints or expectations.
+- Developed a binary classification model using logistic regression to predict whether a college football home game will fill at least 90% of its stadium.
+- Achieved an F1 score of 0.819 and ROC-AUC of 0.908 on 858 held-out 2025 games, above our 0.80 goal, demonstrating that stadium turnout can be forecast before kickoff for college athletic departments.
+- Generated actionable insights to inform business decisions for stadium operators and college athletics teams.
+- Discovered that a school's previous-season attendance is the strongest driver of turnout, while weather and team strength matter far less. Reported Results separately for Power 4 schools (F1 0.866) and other FBS schools (F1 0.655).
 
 ---
 
 ## 👩🏽‍💻 **Setup and Installation**
 
-**Provide step-by-step instructions so someone else can run your code and reproduce your results. Depending on your setup, include:**
-
-* How to clone the repository
-* How to install dependencies
-* How to set up the environment
-* How to access the dataset(s)
-* How to run the notebook or scripts
+* **Clone the repository**
+ 
+  ```
+  git clone https://github.com/Break-Through-Tech/Sports-Analytics-1A-assessing-football-stadium-attendance-and-experience.git
+  cd Sports-Analytics-1A-assessing-football-stadium-attendance-and-experience
+  ```
+ 
+* **Install dependencies**
+ 
+  ```
+  python3 -m pip install -r requirements.txt
+  ```
+ 
+  macOS only: XGBoost also needs OpenMP. Run `brew install libomp` once.
+ 
+* **Set up the environment**
+ 
+  ```
+  python3 -m venv .venv
+  source .venv/bin/activate        # Windows: .venv\Scripts\activate
+  ```
+ 
+  Create and activate the virtual environment before installing dependencies. Open notebooks in VS Code or Jupyter and select the `.venv` kernel.
+ 
+* **Access the dataset(s)**
+ 
+  All CSV files are already in `data/`, so no download is needed. The raw data comes from the College Football Data API (games, venues, team Elo ratings) and Open-Meteo (game-day weather). To re-pull it, run `script/pull_full_data.py` with your own free College Football Data API key set as an environment variable. 
+ 
+* **Run the notebook**
+ 
+  Open `notebooks/final-model-and-output.ipynb` and run all cells. It builds the previous-season attendance features, trains and evaluates the final model, reports results by conference group, and includes the `score_game()` scorecard. The earlier notebooks (`data-cleaning`, `feature-engineering`, `train-test-split`, `log-reg-model`, `random-forest-xgboost`) document how the data and baselines were built.
 
 ---
 
@@ -48,52 +70,59 @@ The real-world significance of the project is that predicting stadium attendance
 
 ## 📊 **Key Findings From EDA**
 
-Data: 2,021 FBS home games (2024–2026 seasons). 1,673 have a usable high_attendance label (≥90% of capacity), and 44% of those are high-attendance.
-
-Stadium capacity is the strongest predictor of attendance (correlation 0.92), but some large stadiums still draw well below their size.
-Team strength matters. Home pregame Elo correlates at 0.72 and away pregame Elo at 0.37.
-Conference splits attendance sharply. The SEC (~79k) and Big Ten (~65k) lead; the MAC and C-USA trail at ~14k.
-Weather has almost no effect. Temperature, precipitation and wind all correlate near zero.
-Attendance is right-skewed. The median is ~36k, while a few games top 100k.
-
-Data quality: 14% of games are missing attendance. 308 games exceed listed capacity, likely due to outdated capacity figures; this doesn't affect the label.
-
-Takeaway: Venue, conference and team strength should be the core features; weather adds little.
+Data: 2,021 FBS home games (2024 to 2026 seasons). 1,673 have a usable `high_attendance` label, and 44% of those are high-attendance.
+ 
+- Stadium capacity is the strongest raw predictor of attendance (correlation 0.92), but some large stadiums still draw well below their size.
+- Team strength matters. Home pregame Elo correlates at 0.72 and away pregame Elo at 0.37.
+- Conference splits attendance sharply. The SEC (about 79k) and Big Ten (about 65k) lead; the MAC and C-USA trail at about 14k.
+- Weather has almost no effect. Temperature, precipitation and wind all correlate near zero.
+- Attendance is right-skewed. The median is about 36k, while a few games top 100k.
+- Data quality: 348 of the 2,021 games could not be labeled (missing attendance or capacity) and were left out. 308 games exceed listed capacity, likely from outdated capacity figures; this does not affect the label.
 
 ---
 
 ## 🧠 **Model Development**
 
-**You might consider describing the following (as applicable):**
-
-* Model(s) used (e.g., CNN with transfer learning, regression models)
-* Feature selection and Hyperparameter tuning strategies
-* Training setup (e.g., % of data for training/validation, evaluation metric, baseline performance)
+* **Models used:** logistic regression (baseline and final model), Random Forest and XGBoost for comparison.
+* **Feature selection:** features cover venue, team strength (Elo), win streaks, rivalry, kickoff time, travel distance and weather. We then added each home school's previous-season attendance (average fill rate, share of games at 90% or more, average attendance, number of games). Games in 2024 use 2023 history and games in 2025 use 2024 history, so there is no leakage.
+* **Hyperparameter tuning:** grid search with 5-fold cross-validation on the training data only. Tuning did not improve test results (tuned F1: logistic regression 0.819, Random Forest 0.811, XGBoost 0.816), so the final model uses the simplest option.
+* **Training setup:** time-based split, train on 2024 games (815) and test on 2025 games (858). The evaluation metrics are F1 and ROC-AUC. Baseline performance: logistic regression F1 0.789, ROC-AUC 0.893.
+* **Extra sources tested:** last season's team record and local market size (city population) were added and compared in section 9 of the final notebook. Neither changed F1 beyond noise (0.80 to 0.82), so the final model uses school attendance history only.
 
 
 ---
 
 ## 📈 **Results & Key Findings**
 
-**You might consider describing the following (as applicable):**
-
-* Performance metrics (e.g., Accuracy, F1 score, RMSE)
-* How your model performed
-* Insights from evaluating model fairness
-
-**Potential visualizations to include:**
-
-* Confusion matrix, precision-recall curve, feature importance plot, prediction distribution, outputs from fairness or explainability tools
+* **Performance metrics:** F1 and ROC-AUC on the 2025 test set.
+ 
+   | Model (2024 train, 2025 test) | F1 | ROC-AUC |
+   |---|---|---|
+   | Logistic regression, baseline | 0.789 | 0.893 |
+   | Random Forest, default | 0.755 | 0.886 |
+   | XGBoost, default | 0.757 | 0.882 |
+   | **Logistic regression + previous-season attendance (final)** | **0.819** | **0.908** |
+   | Random Forest + previous-season attendance | 0.821 | 0.918 |
+   | XGBoost + previous-season attendance | 0.815 | 0.917 |
+ 
+* **How the model performed:** adding previous-season attendance improved every model, and all three now clear the 0.80 goal within 0.006 of each other. The logistic regression gain is +0.030 F1, which is small next to the noise in 858 games. Permutation importance (drop in ROC-AUC) ranks last season's average fill rate (0.081) and share of 90%+ games (0.064) far above everything else; weather and team strength are small.
+* **Insights from fairness evaluation:** results by group show a gap.
+ 
+   | Home team group | F1 before | F1 after | High-attendance games caught (recall) |
+   |---|---|---|---|
+   | Power 4 | 0.838 | 0.866 | n/a |
+   | Other FBS | 0.544 | 0.655 | 42.5% to 71.2% |
+    
+  Other FBS schools gained the most, but a gap with Power 4 schools remains, and one overall score would hide it. 
+* **Visualizations:** feature importance, results by group and the `score_game()` scorecard are in `notebooks/final-model-and-output.ipynb`. The scorecard gives the chance of high attendance for a chosen game and its main drivers.
 
 ---
 
 ## 🚀 **Next Steps**
 
-**You might consider addressing the following (as applicable):**
-
-* What are some of the limitations of your model?
-* What would you do differently with more time/resources?
-* What additional datasets or techniques would you explore?
+* **Limitations:** we have only two labeled seasons and one train/test split. 29 of 858 test games have no previous-season record, such as teams new to FBS. The model explains differences between schools better than game-to-game swings within a school.
+* **With more time or resources:** add more seasons first to strengthen the history features, test other high-attendance cutoffs, and validate the scorecard on additional games.
+* **Additional data and techniques:** ticket prices, parking availability, traffic and entertainment, plus betting lines, rankings and team talent ratings. Team performance, weather, rivalries and kickoff times are already included. 
 
 ---
 
