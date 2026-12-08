@@ -42,6 +42,7 @@ Predicting which college football home games will fill the stadium, and which fa
 
 **Code highlights**
 
+```
 | File | What it does |
 |---|---|
 | `script/pull_full_data.py` | Pulls games, venues and weather and builds the labeled dataset |
@@ -53,6 +54,7 @@ Predicting which college football home games will fill the stadium, and which fa
 | `notebooks/random-forest-xgboost.ipynb` | Random Forest and XGBoost with grid search |
 | `model-evaluation.ipynb` | Label sensitivity, calibration and explainability checks |
 | `notebooks/final-model-and-output.ipynb` | Final model, results by group and the `score_game()` scorecard |
+```
 
 * **Clone the repository**
  
